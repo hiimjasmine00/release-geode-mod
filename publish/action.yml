@@ -2,8 +2,11 @@ name: Update Geode Mod
 description: A GitHub action that publishes a new version of a mod for Geode, a Geometry Dash mod loader.
 
 inputs:
-  token:
-    description: The GitHub token to use for the update.
+  geode_token:
+    description: The Geode index token to use for the update.
+    required: true
+  github_token:
+    description: The GitHub token to use for accessing the repository.
     required: true
   path:
     description: The path to the mod directory. Defaults to the current directory.
@@ -21,9 +24,15 @@ runs:
       id: update
       shell: bash
       run: |
-        GEODE_TOKEN=$(curl -X POST https://api.geode-sdk.org/v1/login/github/token -d '{"token":"${{ inputs.token }}"}' -H "Content-Type: application/json" | jq -r .payload)
-        if [ -z "$GEODE_TOKEN" ]; then
-          echo -e "\e[38;2;255;0;0mError:\e[0m Failed to authenticate with Geode"
+        if [ -z "$GEODE_TOKEN" ] || [ "$GEODE_TOKEN" = "null" ]; then
+          echo -e "\e[38;2;255;0;0mError:\e[0m No Geode authentication token provided"
+          exit 1
+        fi
+
+        TOKEN_TEST_ENDPOINT="https://api.geode-sdk.org/v1/stats"
+        TOKEN_CHECK_ERROR=$(curl $TOKEN_TEST_ENDPOINT --data-binary @- -H "Content-Type: application/json" | jq -r .error)
+        if [ -n "$TOKEN_CHECK_ERROR" ]; then
+          echo -e "\e[38;2;255;0;0mError:\e[0m Geode authentication token validation failed against $TOKEN_TEST_ENDPOINT: $TOKEN_CHECK_ERROR"
           exit 1
         fi
 
@@ -72,4 +81,5 @@ runs:
         echo -e "\e[38;2;0;255;0mVersion created"'!'"\e[0m"
         echo "url=https://geode-sdk.org/mods/$MOD_ID?version=$VERSION" >> $GITHUB_OUTPUT
       env:
-        GITHUB_TOKEN: ${{ inputs.token }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        GEODE_TOKEN: ${{ inputs.geode_token }}

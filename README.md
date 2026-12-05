@@ -40,7 +40,9 @@ jobs:
       - uses: hiimjasmine00/release-geode-mod/publish@main
         with:
           # The GitHub token to use for the release.
-          token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # The Geode index token to use for the release.
+          geode_token: ${{ secrets.GEODE_TOKEN }}
           # The path to the mod's directory. Defaults to the current directory.
           path: ./
 ```
