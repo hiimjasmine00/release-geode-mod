@@ -28,8 +28,8 @@ runs:
 
         TOKEN_TEST_ENDPOINT="https://api.geode-sdk.org/v1/stats"
         TOKEN_CHECK_ERROR=$(curl $TOKEN_TEST_ENDPOINT --data-binary @- -H "Content-Type: application/json" | jq -r .error)
-        if [ -z "$TOKEN_CHECK_ERROR" ]; then
-          echo -e "\e[38;2;255;0;0mError:\e[0m Geode authentication token validation failed against $TOKEN_TEST_ENDPOINT:\n$TOKEN_CHECK_ERROR"
+        if [ -n "$TOKEN_CHECK_ERROR" ]; then
+          echo -e "\e[38;2;255;0;0mError:\e[0m Geode authentication token validation failed against $TOKEN_TEST_ENDPOINT: $TOKEN_CHECK_ERROR"
           exit 1
         fi
 
