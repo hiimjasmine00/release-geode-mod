@@ -21,7 +21,6 @@ runs:
       id: update
       shell: bash
       run: |
-        GEODE_TOKEN="$GEODE_TOKEN_INPUT"
         if [ -z "$GEODE_TOKEN" ] || [ "$GEODE_TOKEN" = "null" ]; then
           echo -e "\e[38;2;255;0;0mError:\e[0m No Geode authentication token provided"
           exit 1
