@@ -2,7 +2,7 @@ name: Update Geode Mod
 description: A GitHub action that publishes a new version of a mod for Geode, a Geometry Dash mod loader.
 
 inputs:
-  token:
+  geode_token:
     description: The Geode index token to use for the update.
     required: true
   path:
@@ -78,4 +78,4 @@ runs:
         echo -e "\e[38;2;0;255;0mVersion created"'!'"\e[0m"
         echo "url=https://geode-sdk.org/mods/$MOD_ID?version=$VERSION" >> $GITHUB_OUTPUT
       env:
-        GEODE_TOKEN: ${{ inputs.token }}
+        GEODE_TOKEN: ${{ inputs.geode_token }}
