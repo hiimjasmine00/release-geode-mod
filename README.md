@@ -20,9 +20,8 @@ jobs:
 
       - uses: hiimjasmine00/release-geode-mod@main
         with:
-          # The Geode index token to use for the release.
-          # This secret is pulled from your repository's Github Actions secrets.
-          token: ${{ secrets.GEODE_INDEX_TOKEN }}
+          # The GitHub token to use for the release.
+          token: ${{ secrets.GITHUB_TOKEN }}
           # The path to the mod's directory. Defaults to the current directory.
           path: ./
           # Whether or not to replace an existing release. Defaults to false.
@@ -42,6 +41,8 @@ jobs:
 
       - uses: hiimjasmine00/release-geode-mod/publish@main
         with:
+          # The GitHub token to use for the release.
+          token: ${{ secrets.GITHUB_TOKEN }}
           # The Geode index token to use for the release.
           geode_token: ${{ secrets.GEODE_TOKEN }}
           # The path to the mod's directory. Defaults to the current directory.
