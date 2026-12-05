@@ -1,9 +1,7 @@
 # release-geode-mod
-
 A GitHub action that releases a new version of a mod for Geode, a Geometry Dash mod loader.
 
 ## Usage
-
 ```yml
 name: Release Geode Mod
 
@@ -34,7 +32,7 @@ jobs:
   publish:
     name: Publish mod
     runs-on: ubuntu-latest
-    needs: ["release"]
+    needs: ['release']
 
     steps:
       - uses: actions/checkout@v4
@@ -50,9 +48,7 @@ jobs:
 ```
 
 ## Example
-
 An example workflow that builds and releases a mod can be found [here](./examples/release.yml).
 
 ## License
-
 This project is licensed under the [MIT License](./LICENSE).
